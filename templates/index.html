@@ -1,0 +1,34 @@
+<html>
+    <header> 
+        <title> Список комплектующих </title>
+        <script type="text/javascript" src="/static/main.js"></script>
+        <link href="/static/main.css" rel="stylesheet">
+        <h1> Список трат на комплектующие для компьютера</h1>
+    </header>
+
+    <body> 
+        <h2> Добавить новую комплектующую:</h2>
+        <form> 
+            <div>
+                <input type="text" name="hardware_part" id="hardware_part">
+                <label for="hardware_part"> Введите название комплектующей</label>
+            </div>
+            <div> 
+                <input type="number" name="price" id="price">
+                <label for="price"> Введите цену (в рублях)</label>
+            </div>
+        </form>
+        <button onClick="addItem()"> Добавить </button>
+        <h2> Список комплектующих:</h2>
+        <ul> 
+            {%for item in hardware_list%}
+            <li> 
+                {{item.hardware_part}}. Цена: {{item.price}} р.
+            </li>
+            {% endfor %}
+        </ul>
+        <div> Итоговая стоимость: {{total_price}} р.</div>
+        <button onClick="clearAll()"> Очистить </button>
+    </body>
+
+</html>
